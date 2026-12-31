@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>AgentMeaning · Semantic guard</title>
+  <link rel="stylesheet" href="assistant.css" /><link rel="stylesheet" href="style.css" />
+  <header>
+    <nav aria-label="Workspace">
+      <a class="brand" href="#heading"><b aria-hidden="true">⟐</b> AgentMeaning</a>
+      <a href="#lab">Workbench</a><a href="#assistant">Live agents</a
+      ><a href="#docs">Developer docs</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <small id="brand"></small>
+      <h1 id="heading">Same number. <em>Different meaning.</em></h1>
+      <p id="lead">Check what a value means before an agent acts on it.</p>
+    </div>
+    <section class="panel" id="journey" hidden>
+      <small>STUDIO / COMMERCE / PAYMENTS</small>
+      <h2>Check a quote across two networks</h2>
+      <p>
+        Read the synthetic Field kit quote and settlement contract. Approve each site separately. No
+        money moves.
+      </p>
+      <div class="flow-buttons">
+        <button id="walk" disabled>Run without AI</button
+        ><button id="walk-ai" disabled>Run with AI</button><a href="#assistant">AI settings</a>
+      </div>
+      <div class="flow-grid" aria-live="polite">
+        <div id="flow-commerce">
+          <small>01 · Commerce</small><strong>Waiting</strong><span></span>
+        </div>
+        <div id="flow-payments">
+          <small>02 · Payments</small><strong>Waiting</strong><span></span>
+        </div>
+        <div id="flow-sdk">
+          <small>03 · Semantic Guard</small><strong>Waiting</strong><span></span>
+        </div>
+      </div>
+      <p id="flow-status" role="status">Without AI, only website actions and the SDK run.</p>
+      <div class="flow-buttons">
+        <button id="handoff" hidden>Review in Payments ↗</button
+        ><button id="export-flow" hidden>Download run evidence</button>
+      </div>
+      <details>
+        <summary>Call log</summary>
+        <ol id="flow-log"></ol>
+      </details>
+    </section>
+    <p id="handoff-status" role="status" hidden></p>
+    <section class="panel" id="lab">
+      <div class="row panel-title">
+        <h2>Semantic workbench</h2>
+        <label
+          >Test case
+          <select id="cases"></select
+        ></label>
+      </div>
+      <p>Deterministic SDK · Synthetic data · No funds or external inference</p>
+      <div class="grid">
+        <article>
+          <small>01 &nbsp; SOURCE</small>
+          <h3 id="left"></h3>
+          <label
+            >Source contract and value<textarea id="input" spellcheck="false"></textarea>
+          </label>
+        </article>
+        <article>
+          <small>02 &nbsp; DESTINATION</small>
+          <h3 id="right"></h3>
+          <label>Destination contract<textarea id="output" spellcheck="false"></textarea></label>
+        </article>
+      </div>
+      <div class="row">
+        <div><span id="baseline"></span><strong id="decision" role="status"></strong></div>
+        <div><button id="check">Validate again</button> <button id="write" hidden></button></div>
+      </div>
+      <p id="state"></p>
+      <details>
+        <summary>Receipt &amp; evidence</summary>
+        <pre id="result"></pre>
+        <button id="save">Download JSON</button>
+      </details>
+    </section>
+    <section class="panel" id="impact" hidden>
+      <small>SDK / BENCHMARK</small>
+      <h2>What can a JSON check miss?</h2>
+      <p>
+        Compare a basic shape check with the semantic guard on ten synthetic cases. Runs locally
+        without AI or payments.
+      </p>
+      <button id="compare-all">Run ten checks</button>
+      <div id="metrics" role="status" hidden>
+        <div>
+          <strong id="shape-count"></strong><span>Unsafe cases accepted by shape check</span>
+        </div>
+        <div><strong id="guard-count"></strong><span>Unsafe cases accepted by guard</span></div>
+        <div><strong id="valid-count"></strong><span>Correct conversions</span></div>
+      </div>
+      <details id="comparisons" hidden>
+        <summary>Inspect each decision</summary>
+        <ol id="comparison-list"></ol>
+      </details>
+    </section>
+    <section class="panel" id="connections">
+      <small>NETWORK TRACE</small>
+      <h2>Studio → Commerce + Payments</h2>
+      <p>
+        Live reads use your selected model. Each partner needs approval. Workbench inputs stay local
+        unless you share them with chat tools.
+      </p>
+      <div id="peers"></div>
+      <ol id="timeline" aria-live="polite"></ol>
+    </section>
+    <section class="panel assistant" id="assistant">
+      <small>LIVE AI · MODEL SETTINGS</small>
+      <h2>Ask the agents</h2>
+      <p>
+        Only use synthetic inputs. Messages and tool outputs go to your selected provider and may
+        incur charges. Settings last until reload. Never enter keys in chat.
+      </p>
+      <button id="local-ai" hidden>Test local AI · Qwen</button>
+      <button id="clear">Clear session &amp; reload</button>
+      <p id="assistant-status" role="status">Connecting…</p>
+      <div id="examples"></div>
+      <p>
+        Directory and amount checks use local rules. Other questions use the selected model. Partner
+        reads require consent.
+      </p>
+      <details id="activity" open>
+        <summary>Execution and evidence</summary>
+        <ol id="steps" aria-live="polite"></ol>
+        <details>
+          <summary>Latest chat calculation</summary>
+          <pre id="chat-proof"></pre>
+        </details>
+      </details>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+    <section class="panel" id="docs">
+      <small>DEVELOPER DOCS / 0.1</small>
+      <h2>Protect a handler</h2>
+      <p>
+        Pin the directional rules locally. Re-read your inputs before dispatch. Compatibility alone
+        grants no authority.
+      </p>
+      <pre>
+import { executeGuarded } from './packages/semantic-guard/index.js'
+const receipt = await executeGuarded(readTrustedInputs, review, dispatch)</pre
+      >
+      <a href="packages/semantic-guard/index.js">Read SDK source ↗</a> ·
+      <a href="agent-manifest.json">Agent manifest ↗</a>
+      <p id="source-archive" hidden><a href="community/agentmeaning-source.zip" download>Download complete open-source project (Apache-2.0) ↘</a></p>
+      <p><button id="guards">Test runtime safeguards</button></p>
+      <pre id="checks" role="status" hidden></pre>
+    </section>
+  </main>
+  <script type="module" src="site.js"></script>
+</html>

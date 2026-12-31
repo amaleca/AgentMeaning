@@ -1,0 +1,11 @@
+.env*
+!.env.example
+node_modules/
+dist/
+*.zip
+.DS_Store
+release/
+.wrangler/
+*.mp4
+*.webm
+.DS_Store

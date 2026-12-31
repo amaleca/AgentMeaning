@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentMeaning contract v1 (structural layer)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "origin",
+    "id",
+    "operation",
+    "version",
+    "kind",
+    "format",
+    "precision",
+    "effect",
+    "required"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z_0-9]{0,63}$" },
+    "operation": { "type": "string", "pattern": "^[a-z][a-z_0-9]{0,63}$" },
+    "origin": { "type": "string", "format": "uri" },
+    "version": { "const": 1 },
+    "kind": { "enum": ["time", "money", "power", "energy", "volume", "length", "ratio"] },
+    "unit": {
+      "enum": ["MZN", "USD", "EUR", "kW", "kWh", "L", "m3", "km", "m", "%", "1", "s", null]
+    },
+    "precision": { "type": "integer", "minimum": 1, "maximum": 36 },
+    "required": { "const": ["value"] },
+    "format": { "enum": ["iso", "integer", "decimal"] },
+    "effect": { "enum": ["read", "irreversible"] },
+    "scale": { "type": ["integer", "null"], "minimum": 0, "maximum": 12 },
+    "zone": { "enum": ["UTC", "offset"] }
+  }
+}

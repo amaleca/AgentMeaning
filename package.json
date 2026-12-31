@@ -1,0 +1,34 @@
+{
+  "name": "agentmeaning",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "conversation": "node tests/conversation.js",
+    "local-ai": "python3 local-ai.py",
+    "release": "node build.mjs --release",
+    "check:public": "node check.mjs --public",
+    "screenshots": "node tests/screenshots.js",
+    "build": "node build.mjs",
+    "dev": "node serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "browser": "node tests/browser.js && node tests/partners.js && node tests/language.js && node tests/journey.js",
+    "check": "node check.mjs",
+    "test:journey": "node tests/journey.js --live",
+    "release:ai": "sh scripts/release.sh --workers-ai",
+    "test:public": "node tests/journey.js --public",
+    "test:default": "node tests/default.js",
+    "verify": "node scripts/maintain.mjs",
+    "test:online": "node tests/online.js",
+    "record": "node scripts/record.mjs",
+    "test:bridge": "node tests/bridge-reliability.js",
+    "test:hosted-journey": "node tests/hosted-journey.js",
+    "test:hosted-byok": "node tests/hosted-byok.js",
+    "source:archive": "node scripts/source-package.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

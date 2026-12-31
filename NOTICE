@@ -1,0 +1,9 @@
+AgentMeaning 0.1 · Alfredo Ricardo Maleca · 2026
+Original project code licensed under Apache-2.0.
+Built with AI assistance. No claim to the invention of semantic interoperability.
+vendor/ contains Cognizant Agentic Web reference components from
+https://github.com/cognizant-ai-labs/agentic-web/tree/7d00d2bb923befe3646601a513a8fcd0c816bb74
+See vendor/LICENSE, the original source notices and runtime/LICENSE.txt.
+Generated sites include the upstream runtime, bridge and assistant styling.
+Playwright is a development dependency, Apache-2.0. Chrome, Qwen weights and
+llama.cpp are separate test prerequisites and are not distributed.
